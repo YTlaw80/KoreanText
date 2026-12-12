@@ -1,0 +1,69 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "mac": "2.2091",
+    "win": "2.2091",
+    "ios": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "ytlaw80.korean_text",
+  "name": "Korean Text API",
+  "version": "v1.0.0",
+  "developer": "ytlaw80",
+  "description": "Choose an installed Korean font or import a TTF or OTF file. Preview Korean text before applying it to supported mods.",
+  "api": {
+    "headers": [
+      "include/KoreanText/*.hpp"
+    ]
+  },
+  "settings": {
+    "font-mac": {
+      "type": "custom:font-picker",
+      "name": "Korean Font",
+      "platforms": [
+        "mac"
+      ],
+      "description": "Press Choose to compare fonts or import a TTF or OTF file. Press Use, then Apply. Reopen the text window to see changes.",
+      "default": "SD Gothic"
+    },
+    "font-ios": {
+      "type": "custom:font-picker",
+      "name": "Korean Font",
+      "platforms": [
+        "ios"
+      ],
+      "description": "Press Choose to compare fonts or import a TTF or OTF file. Press Use, then Apply. Reopen the text window to see changes.",
+      "default": "SD Gothic"
+    },
+    "font-win": {
+      "type": "custom:font-picker",
+      "name": "Korean Font",
+      "platforms": [
+        "win"
+      ],
+      "description": "Press Choose to compare fonts or import a TTF or OTF file. Press Use, then Apply. Reopen the text window to see changes.",
+      "default": "Malgun Gothic"
+    },
+    "font-android": {
+      "type": "custom:font-picker",
+      "name": "Korean Font",
+      "platforms": [
+        "android"
+      ],
+      "description": "Press Choose to compare fonts or import a TTF or OTF file. Press Use, then Apply. Reopen the text window to see changes.",
+      "default": "Sans"
+    },
+    "custom-font": {
+      "type": "string",
+      "name": "Custom Font",
+      "default": "",
+      "description": "Optional manual name for the Custom row in Choose. Use a PostScript name on Apple devices, a family name on Windows or a system alias on Android. Imported files need no name."
+    },
+    "preview": {
+      "type": "button",
+      "buttons": {
+        "show": "Preview Fonts"
+      }
+    }
+  }
+}

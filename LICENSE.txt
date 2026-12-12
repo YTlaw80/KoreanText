@@ -1,0 +1,56 @@
+ytlaw80 Noncommercial Derivatives License 1.0
+
+Copyright (c) 2026 ytlaw80
+
+1. Scope
+
+This license applies to the original code and accompanying documentation
+released by ytlaw80 (the author) under this license (the Software). It
+covers source and compiled copies. Third-party material remains subject to
+its own terms. This license grants no rights in the game, Geode, third-party
+mods, or fonts supplied by users.
+
+An Original is an unmodified version released by the author. Building it
+without changing the source, signing it, or changing its packaging alone
+does not make it a Modified Version. A Modified Version is a work based on
+the Software that changes or adapts its protected content, including later
+changes to a Modified Version.
+
+2. Permissions
+
+Subject to the conditions below, the author grants you a worldwide,
+nonexclusive, royalty-free license to use, copy, build and redistribute
+Originals for any purpose, including commercial purposes.
+
+You may make, use, copy, build and redistribute Modified Versions only for
+noncommercial purposes, unless you obtain separate written permission
+from the author. Commercial purposes include selling a Modified Version,
+charging for access or features, earning advertising revenue from it,
+or using it in a product or service for commercial advantage.
+
+3. Independent programs
+
+An independently developed program may call the unmodified public API,
+compile against its unchanged public headers, and distribute those headers
+or the unmodified library with the program, including commercially. These
+acts alone do not make the program a Modified Version. The notice
+requirements below still apply to copies of the Software you redistribute.
+This license does not govern independent content created with the Software.
+
+4. Redistribution
+
+With every copy you distribute, include this license in full, retain all
+copyright notices, and identify ytlaw80 as the original author in the
+accompanying documentation or a visible credits screen. For a Modified
+Version, also identify it as modified, describe the changes, and pass on
+the same noncommercial restriction for the Modified Version. Do not
+represent your changes as an official release or imply endorsement.
+
+5. Other rights and warranty
+
+Nothing here limits rights that applicable law grants independently of
+this license. Rights not expressly granted are reserved.
+
+To the extent permitted by law, the Software is provided as is, without
+warranties of any kind. To the extent permitted by law, the author is not
+liable for damages arising from use of the Software.
