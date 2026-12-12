@@ -12,5 +12,5 @@ if ($LASTEXITCODE) { throw "Build failed" }
 if ($LASTEXITCODE) { throw "Text tests failed" }
 & .\build\native-win\Release\font-test.exe
 if ($LASTEXITCODE) { throw "Font tests failed" }
-Compress-Archive -Path mod.json,about.md,changelog.md,LICENSE.txt,include,build/native-win/Release/ytlaw80.korean_text.dll -DestinationPath build/native-win/ytlaw80.korean_text.zip -Force
+Compress-Archive -Path mod.json,about.md,changelog.md,LICENSE.txt,logo.png,include,build/native-win/Release/ytlaw80.korean_text.dll -DestinationPath build/native-win/ytlaw80.korean_text.zip -Force
 Move-Item build/native-win/ytlaw80.korean_text.zip build/native-win/ytlaw80.korean_text.geode -Force

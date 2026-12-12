@@ -10,6 +10,13 @@
   "name": "Korean Text API",
   "version": "v1.0.0",
   "developer": "ytlaw80",
+  "links": {
+  "source": "https://github.com/YTlaw80/KoreanText"
+  },
+  "tags": [
+    "api",
+    "offline"
+  ],
   "description": "Choose an installed Korean font or import a TTF or OTF file. Preview Korean text before applying it to supported mods.",
   "api": {
     "headers": [
