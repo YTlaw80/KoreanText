@@ -7,3 +7,4 @@ First public release of Korean Text API.
 - Render characters on demand on macOS, Windows, iOS and Android.
 - Use the native editor on Mac or view composition with IME Input on Windows.
 - Include the public C++ headers for Hangul composition, character validation and text length limits.
+- Link the system Hangul font to Eclipse ImGui on request without copying font files or changing language and theme settings.

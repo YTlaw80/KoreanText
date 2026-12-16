@@ -1,4 +1,4 @@
-#include "../src/font-library.hpp"
+#include "../src/eclipse-font.hpp"
 #include <iostream>
 #include <set>
 #include <vector>
@@ -26,6 +26,34 @@ int main(int argc,char** argv) {
 #endif
     auto names=kt::installed();
     std::cout<<names.size()<<" installed fonts or aliases\n";
+    if(argc==2) {
+        namespace fs=std::filesystem;
+        auto system=kt::eclipse::systemFont();
+        auto panel=fs::path(argv[1]);
+        if(!fs::create_directory(panel)) return 11;
+        if(system.empty()) {
+            try { kt::eclipse::linkSystemFont(system,panel); return 12; }
+            catch(std::runtime_error const&) {}
+            if(!fs::is_empty(panel)) return 13;
+            std::cout<<"No system font available. No file created.\n";
+            return 0;
+        }
+        auto fonts=panel/"fonts";
+        fs::create_directory(fonts);
+        auto existing=fonts/"KoreanText-System.ttf";
+        std::ofstream(existing)<<"user file";
+        auto name=kt::eclipse::linkSystemFont(system,panel);
+        auto link=fonts/(name+".ttf");
+        if(name!="KoreanText-System-2" || kt::eclipse::linkSystemFont(system,panel)!=name ||
+           !fs::is_symlink(link) || fs::read_symlink(link)!=system || !fs::equivalent(link,system) ||
+           fs::file_size(existing)!=9 || fs::exists(panel/"theme.json") || fs::exists(panel/"config.json")) return 14;
+        auto other=panel/"other";
+        fs::create_directory(other);
+        fs::create_directory_symlink(fs::absolute(fonts),other/"fonts");
+        try { kt::eclipse::linkSystemFont(system,other); return 15; }
+        catch(std::runtime_error const&) {}
+        std::cout<<"Passed system font link, collision, duplicate and directory link checks.\n";
+    }
     if (argc==3) {
         namespace fs=std::filesystem;
         fs::path test=argv[2];

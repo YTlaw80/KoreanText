@@ -45,6 +45,19 @@ For manual entry, select **Custom** in the picker and enter the installed font n
 
 An empty custom name selects the default. System fallback may make several options look alike if a font or glyph is missing. On Windows, install or import a Korean-capable font. The setting applies to supported characters in Geode labels and input fields. Latin text, the macOS system editor and the device keyboard keep their own fonts.
 
+### Mega Hack 9.3 on Mac
+
+Enable **Mega Hack Font**, select an installed or imported Korean TTF or OTF with **Korean Font**, and press **Apply**. Switch Mega Hack to another language and back to Korean, or restart the game. To restore the original fonts, disable this switch and restart. Font collections and unreadable files fall back to Mega Hack's own selection.
+
+On Apple silicon the bridge redirects Korean font URL requests only in Mega Hack 9.3. It uses [fishhook](https://github.com/facebook/fishhook/tree/aadc161ac3b80db07a9908851839a17ba63a9eb1) under its [BSD license](third_party/fishhook/LICENSE). No fonts are redistributed. The Mega Hack package stays unchanged.
+
+### Eclipse ImGui
+
+1. Open **Korean Text API → Settings → Eclipse Font → Link System Font**. This optional action creates a local symbolic link in the Eclipse configuration folder under `fonts`. It uses a system Hangul font regardless of the Korean Font picker.
+2. In Eclipse, go to **Interface → Reload Fonts**. Select **KoreanText-System** under **Font** (or the numbered name shown in the dialog), then choose **Korean** under **Language**. Restart the game if necessary.
+
+The link points to a system font such as Apple SD Gothic Neo or Malgun Gothic. No font is copied or bundled. If the device lacks a compatible font or disallows symbolic links, the action reports an error and does not fall back to copying. Each profile can create its own link. The button leaves existing files, language and theme settings intact. ImGui uses the selected typeface for all languages. Cocos has its own bitmap fonts.
+
 ### Developer quick start
 
 #### 1. Include the public headers
@@ -242,6 +255,19 @@ Copyright © 2026 ytlaw80. [Read the custom license](LICENSE.txt). Keep the orig
 | Android | Sans, Sans Bold, Serif, Serif Bold | 시스템 글꼴 별칭. 예시 `sans-serif-medium` |
 
 Custom Font를 비워 두면 기본 글꼴을 사용합니다. 기기에 원하는 글꼴이나 글자가 없으면 대체 글꼴이 사용돼 여러 선택지가 같아 보일 수 있습니다. Windows에서는 한글을 지원하는 글꼴을 설치하거나 가져오세요. 이 설정은 Geode 라벨과 입력칸의 지원 문자에 적용됩니다. 영문, macOS 시스템 입력창, 기기 키보드의 글꼴은 그대로 유지됩니다.
+
+### Mac용 Mega Hack 9.3
+
+**Mega Hack Font**를 켜고 **Korean Font → Choose**에서 한글을 지원하는 TTF 또는 OTF 글꼴을 선택한 후 **Use → Apply**를 누르세요. Mega Hack에서 다른 언어로 바꿨다가 한국어를 다시 선택하거나 게임을 재시작하세요. 원래 글꼴로 돌아가려면 이 옵션을 끄고 게임을 재시작하세요. 글꼴 모음이나 읽을 수 없는 파일을 선택하면 기존 글꼴을 사용합니다.
+
+Apple Silicon Mac에서 Mega Hack 9.3의 한국어 글꼴 경로 요청에만 적용됩니다. [fishhook](https://github.com/facebook/fishhook)과 [라이선스](third_party/fishhook/LICENSE)를 포함하며 글꼴은 배포하지 않습니다. Mega Hack 원본 파일은 그대로 유지합니다.
+
+### Eclipse ImGui 한글 표시
+
+1. **Korean Text API → 설정 → Eclipse Font → Link System Font**를 누르세요. 버튼을 누를 때만 Eclipse 설정 폴더 안의 `fonts`에 시스템 한글 글꼴을 가리키는 심볼릭 링크를 만듭니다. Korean Font에서 고른 글꼴과 별개로 동작합니다.
+2. Eclipse의 **Interface → Reload Fonts**를 누르세요. **Font**에서 **KoreanText-System**을 고른 뒤 **Language → Korean**을 선택하세요. 기존 파일과 이름이 겹치면 안내 창에 표시된 번호가 붙은 이름을 고르세요. 목록에 나타나지 않으면 게임을 다시 시작하세요.
+
+Mac에서는 Apple SD 산돌고딕 Neo, Windows에서는 맑은 고딕 등 기기에 있는 글꼴을 사용합니다. 시스템 글꼴을 복사하거나 배포 파일에 넣지 않습니다. 지원하는 글꼴이 없거나 링크 생성이 차단된 환경에서는 오류를 표시하고 중단합니다. 프로필마다 따로 연결할 수 있습니다. 기존 파일과 Eclipse의 언어 및 테마 설정은 변경하지 않습니다. ImGui에서 선택한 글꼴은 모든 언어에 적용됩니다. Cocos 메뉴는 별도 비트맵 글꼴을 사용합니다.
 
 ### 개발자용 빠른 시작
 

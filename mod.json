@@ -66,6 +66,21 @@
       "default": "",
       "description": "Optional manual name for the Custom row in Choose. Use a PostScript name on Apple devices, a family name on Windows or a system alias on Android. Imported files need no name."
     },
+    "megahack-font": {
+      "type": "bool",
+      "name": "Mega Hack Font",
+      "platforms": ["mac"],
+      "description": "Use Korean Font for Korean text in Mega Hack 9.3 on Mac. Choose a single TTF or OTF with Hangul. Switch Mega Hack languages or restart to reload.",
+      "default": true
+    },
+    "eclipse-font": {
+      "type": "button",
+      "name": "Eclipse Font",
+      "description": "Link the system Hangul font for Eclipse ImGui without copying it. Reload Fonts in Eclipse, then choose KoreanText-System. This ignores the Korean Font picker.",
+      "buttons": {
+        "prepare": "Link System Font"
+      }
+    },
     "preview": {
       "type": "button",
       "buttons": {
