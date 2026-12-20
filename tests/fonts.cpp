@@ -24,6 +24,12 @@ int main(int argc,char** argv) {
 #if defined(__APPLE__)
     if (seen.size()<3) return 5;
 #endif
+    // Switching back after a preview must preserve the original glyph.
+    kt::Mask before{},after{};
+    auto primary=kt::select(kt::presets[0]);
+    if(!kt::render(primary,U'한',before) ||
+       !kt::render(kt::select(kt::presets[1]),U'한',pixels) ||
+       !kt::render(primary,U'한',after) || before!=after) return 20;
     auto names=kt::installed();
     std::cout<<names.size()<<" installed fonts or aliases\n";
     if(argc==2) {

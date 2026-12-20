@@ -8,7 +8,7 @@
 
 **Add Korean text display and input to a Geode mod.** Korean Text API renders system and imported fonts on the `geode::Label` and `geode::TextInput` objects you choose. It leaves the game's global fonts and other mods' input fields unchanged.
 
-`v1.0.0` · `ytlaw80.korean_text` · Geometry Dash 2.2091 · Geode 6.1.0 · C++23
+`v1.0.2` · `ytlaw80.korean_text` · Geometry Dash 2.2091 · Geode 6.1.0 · C++23
 
 ### Installation for players
 
@@ -205,6 +205,8 @@ python3 tests/dispatch/run.py
 
 ### Rendering and coverage
 
+With Korean Text API enabled, Geode automatically displays Hangul in the Description and Changelog tabs and in the large mod list’s short descriptions. Write Korean directly in `about.md`, `changelog.md`, or the `description` field of `mod.json`. No special heading, mod ID registration, or extra metadata is required. This displays existing text without translating it.
+
 Core Text on Apple devices, DirectWrite on Windows, and Android Canvas draw characters on demand. The renderer caches up to 384 glyph textures per active font and clears them on a font change or texture reload. The mod ships no bitmap atlases or font files. Validation retains the v1 repertoire of 11,172 modern Hangul syllables, jamo, kana, and 8,138 Han characters. The device determines actual glyph coverage.
 
 ---
@@ -219,7 +221,7 @@ Copyright © 2026 ytlaw80. [Read the custom license](LICENSE.txt). Keep the orig
 
 **Geode 모드에서 한글을 표시하고 입력받기 위한 API입니다.** 개발자가 선택한 `geode::Label`과 `geode::TextInput`에 시스템 글꼴이나 직접 가져온 글꼴을 적용합니다. 게임 전체의 글꼴과 다른 모드의 입력창은 그대로 유지됩니다.
 
-`v1.0.0` · `ytlaw80.korean_text` · Geometry Dash 2.2091 · Geode 6.1.0 · C++23
+`v1.0.2` · `ytlaw80.korean_text` · Geometry Dash 2.2091 · Geode 6.1.0 · C++23
 
 ### 사용자용 설치 안내
 
@@ -415,6 +417,8 @@ python3 tests/dispatch/run.py
 - `tests/dispatch/run.py`는 Mac 빌드 후 Geode SDK 이벤트 코드와 테스트용 모듈을 사용해 API 부재, 늦은 등록, UTF-8 전달과 버전 불일치를 검사합니다. 게임 내 입력과 글꼴 렌더링, 모바일 실기기와 Windows PC 직접 빌드는 검증 전입니다.
 
 ### 글꼴 렌더링과 지원 문자
+
+Korean Text API를 켜면 Geode의 설명과 변경 내역 탭, 큰 목록의 짧은 설명에서 한글을 자동으로 감지해 표시합니다. `about.md`, `changelog.md` 또는 `mod.json`의 `description`에 한국어를 그대로 적으면 됩니다. 별도 제목이나 모드 ID 등록, 추가 설정은 필요 없습니다. 원문을 자동 번역하는 기능은 없습니다.
 
 Apple 기기의 Core Text, Windows의 DirectWrite, Android의 Canvas가 필요한 글자를 그립니다. 활성 글꼴에서 최대 384자까지 텍스처를 보관하고 글꼴 변경 또는 텍스처 재로드 시 캐시를 비웁니다. 모드에는 비트맵 글자 이미지와 폰트 파일이 들어 있지 않습니다. 입력 검사는 기존 이름과 호환되도록 한글 완성형 11,172자와 자모, 가나, 한자 8,138자를 계속 허용합니다. 실제 표시는 기기가 제공하는 글꼴에 따라 달라집니다.
 

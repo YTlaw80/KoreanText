@@ -12,8 +12,10 @@ generated = build / 'generated'
 bindings = deps / 'bindings/bindings'
 bro = bindings / '2.2091'
 subprocess.run([deps/'Codegen', 'Win64', bro, generated], check=True)
-rust = Path(subprocess.check_output(['rustc','--print','sysroot'],text=True).strip())
-linker = next(rust.glob('lib/rustlib/*/bin/gcc-ld/lld-link'))
+linker = deps / 'android-ndk-r29/toolchains/llvm/prebuilt/darwin-x86_64/bin/lld-link'
+if not linker.is_file():
+    rust = Path(subprocess.check_output(['rustc','--print','sysroot'],text=True).strip())
+    linker = next(rust.glob('lib/rustlib/*/bin/gcc-ld/lld-link'))
 libdirs = [win/'crt/lib/x86_64',win/'sdk/lib/um/x86_64',win/'sdk/lib/ucrt/x86_64',
            sdk/'loader/include/link/win64', sdk/'bin/6.1.0']
 def package(name):

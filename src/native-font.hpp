@@ -96,17 +96,23 @@ inline std::vector<std::string> installed() {
     return result;
 }
 inline bool drawNative(Choice const& choice,char32_t cp,Mask& pixels) {
-    // Keep a single file face while rasterizing multiple glyphs on the game thread.
-    static std::filesystem::path last;
-    static CTFontRef cached=nullptr;
-    if (!choice.file.empty() && last!=choice.file) {
-        if (cached) CFRelease(cached);
-        cached=loadFace(choice);
-        last=cached ? choice.file : std::filesystem::path{};
+    // Reuse one native face for successive glyphs. The file, family and
+    // weight all participate in the key, including during font previews.
+    struct LastFace {
+        Choice key;
+        CTFontRef font=nullptr;
+        ~LastFace() { if(font) CFRelease(font); }
+    };
+    static thread_local LastFace cached;
+    if(!cached.font || cached.key!=choice) {
+        auto next=loadFace(choice);
+        if(!next) return false;
+        if(cached.font) CFRelease(cached.font);
+        cached.font=next;
+        cached.key=choice;
     }
-    auto font=choice.file.empty() ? loadFace(choice) : cached;
-    if (!font) return false;
-    if (!choice.file.empty()) CFRetain(font);
+    auto font=cached.font;
+    CFRetain(font); // The fallback path may release this reference.
     UniChar ch=static_cast<UniChar>(cp);
     CGGlyph glyph=0;
     if (!CTFontGetGlyphsForCharacters(font,&ch,&glyph,1) || !glyph) {

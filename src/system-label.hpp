@@ -26,7 +26,9 @@ inline std::string currentKey() {
     return value ? value->getValue() : std::string(presets[0]);
 }
 inline Choice selected() {
-    return resolve(currentKey(),Mod::get()->getSettingValue<std::string_view>("custom-font"),fontDir());
+    auto key=currentKey();
+    auto custom=Mod::get()->getSettingValue<std::string_view>("custom-font");
+    return resolve(key,custom,key.starts_with("file:") ? fontDir() : fs::path{});
 }
 
 // Referenced sprites retain their texture when it falls out of the cache.
@@ -36,7 +38,7 @@ struct Cache {
     std::deque<char32_t> order;
     void clear() { textures.clear(); order.clear(); }
     CCTexture2D* get(Choice const& font,char32_t cp) {
-        if (choice!=font) { clear(); choice=font; }
+        if (&choice!=&font && choice!=font) { clear(); choice=font; }
         if (auto it=textures.find(cp);it!=textures.end()) return it->second.data();
         Mask mask{};
         if (!render(font,cp,mask)) return nullptr;
@@ -92,10 +94,13 @@ inline void refresh() {
     auto next=selected();
     if(next!=store.choice) { store.clear(); store.choice=std::move(next); }
 }
-inline bool attach(geode::Label* label) {
-    if(!label) return false;
+inline bool fontReady() {
     refresh();
-    if(!cache().get(cache().choice,U'한')) return false;
+    auto& store=cache();
+    return store.get(store.choice,U'한')!=nullptr;
+}
+inline bool attach(geode::Label* label) {
+    if(!label || !fontReady()) return false;
     label->setEmojiRegistry(registry());
     label->setUseColoredNodes(true);
     return true;

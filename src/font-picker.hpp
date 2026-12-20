@@ -56,6 +56,7 @@ class FontPicker final : public Popup {
         rows->removeAllChildrenWithCleanup(true);
         counter->setString((std::to_string(page+1)+" / "+std::to_string(pages())).c_str());
         Cache samples;
+        auto dir=fontDir();
         auto custom=Mod::get()->getSettingValue<std::string_view>("custom-font");
         for(size_t i=page*perPage;i<std::min(keys.size(),(page+1)*perPage);++i) {
             auto const& key=keys[i];
@@ -66,7 +67,7 @@ class FontPicker final : public Popup {
             name->setText(displayName(key));
             if (key==active) name->setColor(ccc3(125,255,155));
             rows->addChild(name);
-            auto face=resolve(key,custom,fontDir());
+            auto face=resolve(key,custom,dir);
             float x=choose ? 197.f : 227.f;
             for(auto cp:std::u32string_view(U"한글 연습용")) {
                 if(cp==U' ') { x+=8; continue; }
