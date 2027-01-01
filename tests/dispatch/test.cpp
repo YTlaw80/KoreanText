@@ -18,5 +18,5 @@ int main() {
     korean_text::APIv1 const* next=nullptr;
     korean_text::Query("ytlaw80.korean_text/api/v2").send(&next);
     if (next) return 3;
-    std::puts("Geode v6.1.0 cross-module tests passed (absent, legacy v1, current v1, late registration, UTF-8, incompatible version)");
+    std::puts("Geode v6.2.1 cross-module tests passed (absent, legacy v1, current v1, late registration, UTF-8, incompatible version)");
 }

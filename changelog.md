@@ -1,3 +1,11 @@
+# v1.0.3
+
+- Rebuilt Korean Text API for Geode 6.2.1. Mods using the v1 interface can keep their existing integration.
+- Arc task diagnostics now use relative paths in the packaged builds.
+
+- Geode 6.2.1에 맞춰 빌드했습니다. 기존 v1 API를 사용하는 모드는 연동 코드를 바꿀 필요가 없습니다.
+- 배포 파일의 Arc 작업 진단 메시지에서 빌드한 컴퓨터의 전체 경로 대신 상대 경로를 표시합니다.
+
 # v1.0.2
 
 - Geode now displays Hangul automatically in mod descriptions, changelogs and short descriptions in the large mod list. Any mod can use this without registering its ID or adding metadata.

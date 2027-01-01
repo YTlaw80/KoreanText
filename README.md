@@ -8,7 +8,7 @@
 
 **Add Korean text display and input to a Geode mod.** Korean Text API renders system and imported fonts on the `geode::Label` and `geode::TextInput` objects you choose. It leaves the game's global fonts and other mods' input fields unchanged.
 
-`v1.0.2` · `ytlaw80.korean_text` · Geometry Dash 2.2091 · Geode 6.1.0 · C++23
+`v1.0.3` · `ytlaw80.korean_text` · Geometry Dash 2.2091 · Geode 6.2.1 · C++23
 
 ### Installation for players
 
@@ -199,7 +199,7 @@ cd ~/Source/KoreanText
 python3 tests/dispatch/run.py
 ```
 
-- Prepare `.deps` with Geode SDK 6.1.0, bindings at `c6ebc0888048bebfb55dabb91b9676604317208e`, Codegen, the CPM cache, Android NDK r29, and Windows build tools. The source ZIP excludes the tool cache. On a Windows PC, prepare the Visual Studio x64 tools, SDK, and bindings, then run `.\build-windows.ps1`.
+- Prepare `.deps` with Geode SDK 6.2.1, bindings at `a5dce6f769ca335e5bdbfb7e04b691cafb73d46c`, Codegen, the CPM cache, Android NDK r29, and Windows build tools. The source ZIP excludes the tool cache. On a Windows PC, prepare the Visual Studio x64 tools, SDK, and bindings, then run `.\build-windows.ps1`.
 - `tests/text.cpp` checks composition of all 11,172 modern Hangul syllables, length limits, allowed characters, and malformed UTF-8. These tests passed on Mac and in the Windows x64 build under Wine.
 - After the Mac build, `tests/dispatch/run.py` uses the Geode SDK event code and a test module to check missing providers, late registration, UTF-8 transfer, and version mismatches. In-game input and rendering, physical mobile devices, and native Windows builds still need verification.
 
@@ -221,7 +221,7 @@ Copyright © 2026 ytlaw80. [Read the custom license](LICENSE.txt). Keep the orig
 
 **Geode 모드에서 한글을 표시하고 입력받기 위한 API입니다.** 개발자가 선택한 `geode::Label`과 `geode::TextInput`에 시스템 글꼴이나 직접 가져온 글꼴을 적용합니다. 게임 전체의 글꼴과 다른 모드의 입력창은 그대로 유지됩니다.
 
-`v1.0.2` · `ytlaw80.korean_text` · Geometry Dash 2.2091 · Geode 6.1.0 · C++23
+`v1.0.3` · `ytlaw80.korean_text` · Geometry Dash 2.2091 · Geode 6.2.1 · C++23
 
 ### 사용자용 설치 안내
 
@@ -412,7 +412,7 @@ cd ~/Source/KoreanText
 python3 tests/dispatch/run.py
 ```
 
-- `.deps`에 Geode SDK 6.1.0, 바인딩 `c6ebc0888048bebfb55dabb91b9676604317208e`, Codegen, CPM 캐시, Android NDK r29 및 Windows 도구를 준비합니다. 소스 ZIP에는 도구 캐시가 포함되지 않습니다. Windows PC에서는 Visual Studio x64 도구, SDK와 바인딩을 준비하고 `.\build-windows.ps1`을 실행합니다.
+- `.deps`에 Geode SDK 6.2.1, 바인딩 `a5dce6f769ca335e5bdbfb7e04b691cafb73d46c`, Codegen, CPM 캐시, Android NDK r29 및 Windows 도구를 준비합니다. 소스 ZIP에는 도구 캐시가 포함되지 않습니다. Windows PC에서는 Visual Studio x64 도구, SDK와 바인딩을 준비하고 `.\build-windows.ps1`을 실행합니다.
 - `tests/text.cpp`는 현대 한글 11,172자의 조합과 길이, 허용 문자, 잘못된 UTF-8을 검사합니다. Mac 네이티브와 Wine의 Windows x64 테스트에서 확인했습니다.
 - `tests/dispatch/run.py`는 Mac 빌드 후 Geode SDK 이벤트 코드와 테스트용 모듈을 사용해 API 부재, 늦은 등록, UTF-8 전달과 버전 불일치를 검사합니다. 게임 내 입력과 글꼴 렌더링, 모바일 실기기와 Windows PC 직접 빌드는 검증 전입니다.
 

@@ -2,9 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 target=${1:-all}
-export GEODE_SDK="$PWD/.deps/sdk"
-export GEODE_BINDINGS_REPO_PATH="$PWD/.deps/bindings"
-ndk=${ANDROID_NDK_HOME:-"$PWD/.deps/android-ndk-r29"}
+deps="$PWD/.deps"
+if [[ -f "$deps/6.2.1/sdk/VERSION" ]]; then deps="$deps/6.2.1"; fi
+export GEODE_SDK="$deps/sdk"
+export GEODE_BINDINGS_REPO_PATH="$deps/bindings"
+ndk=${ANDROID_NDK_HOME:-"$deps/android-ndk-r29"}
 mod=ytlaw80.korean_text
 package() {
   local out=$1
@@ -20,9 +22,13 @@ build_native() {
   shift 2
   local dir="build/$arch"
   mkdir -p "$dir/bindings/codegen"
-  cp .deps/Codegen "$dir/bindings/codegen/Codegen"
-  cmake -S . -B "$dir" -DGEODE_DISABLE_CLI_CALLS=ON -DCMAKE_BUILD_TYPE=Release \
-    -DCPM_SOURCE_CACHE="$PWD/.deps/cache" -DSKIP_BUILDING_CODEGEN=ON "$@"
+  cp "$deps/Codegen" "$dir/bindings/codegen/Codegen"
+  local configure=(cmake)
+  if [[ -f "$dir/CMakeCache.txt" ]] && ! grep -qxF 'GEODE_VERSION_FULL:INTERNAL=6.2.1' "$dir/CMakeCache.txt"; then
+    configure+=(--fresh)
+  fi
+  "${configure[@]}" -S . -B "$dir" -DGEODE_DISABLE_CLI_CALLS=ON -DCMAKE_BUILD_TYPE=Release \
+    -DCPM_SOURCE_CACHE="$deps/cache" -DSKIP_BUILDING_CODEGEN=ON "$@"
   cmake --build "$dir" -j "${JOBS:-5}"
   local binary="$dir/$mod.$suffix"
   if [[ "$arch" == mac ]]; then "$dir/text-test"; "$dir/font-test"; fi

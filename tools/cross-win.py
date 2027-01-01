@@ -1,10 +1,13 @@
-"""Cross-build the Geode 6.1.0 Win64 mod from the local macOS tool cache."""
+"""Cross-build the Geode 6.2.1 Win64 mod from the local macOS tool cache."""
 from pathlib import Path
 import concurrent.futures, subprocess, os, sys, zipfile
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 deps = root / '.deps'
+if (deps / '6.2.1/sdk/VERSION').is_file(): deps = deps / '6.2.1'
 sdk = deps / 'sdk'
+if (sdk / 'VERSION').read_text().strip() != '6.2.1':
+    raise SystemExit('Use Geode SDK 6.2.1 for this build')
 win = deps / 'splat'
 build = root / 'build/windows'
 build.mkdir(parents=True, exist_ok=True)
@@ -17,13 +20,22 @@ if not linker.is_file():
     rust = Path(subprocess.check_output(['rustc','--print','sysroot'],text=True).strip())
     linker = next(rust.glob('lib/rustlib/*/bin/gcc-ld/lld-link'))
 libdirs = [win/'crt/lib/x86_64',win/'sdk/lib/um/x86_64',win/'sdk/lib/ucrt/x86_64',
-           sdk/'loader/include/link/win64', sdk/'bin/6.1.0']
+           sdk/'loader/include/link/win64', sdk/'bin/6.2.1']
 def package(name):
-    return next((deps/'cache'/name).glob('*/include')).parent
+    # Codegen and the loader use different mat-json versions. A shared
+    # CPM cache can also contain dependencies for earlier Geode SDKs.
+    versions = {'result':'9983', 'json':'f358', 'asp2':'1cbb', 'tuliphook':'2947', 'nontype_functional':'9abc'}
+    cache = deps/'cache'/name
+    if name in versions and (cache/versions[name]/'include').is_dir():
+        return cache/versions[name]
+    paths = list(cache.glob('*/include'))
+    if len(paths) != 1:
+        raise SystemExit(f'Expected one Geode 6.2.1 {name} dependency in {cache}')
+    return paths[0].parent
 headers = sdk/'loader/include'
 includes = [root/"include", headers, headers/'Geode/cocos/include', headers/'Geode/cocos/extensions',
             headers/'Geode/fmod', generated, bindings/'include']
-includes += [package(name)/'include' for name in ['fmt','result','json','tuliphook','asp2','arc','nontype_functional']]
+includes += [package(name)/'include' for name in ['fmt','result','json','tuliphook','asp2','arc','nontype_functional','crashy']]
 includes += [win/'crt/include'] + [win/'sdk/include'/s for s in ('ucrt','shared','um')]
 flags = ['clang++','--target=x86_64-pc-windows-msvc','-std=c++23','-fms-compatibility-version=19.44',
          '-fms-runtime-lib=dll','-fexceptions','-fcxx-exceptions','-ffunction-sections','-fdata-sections',
@@ -42,12 +54,13 @@ def unity(name,files):
     return p
 def compile_one(pair):
     name,source = pair
-    obj = build/(name+'.obj')
+    obj = build/(name+'-6.2.1.obj')
     mod = name in ('mod','entry')
     if name not in ('mod','entry','test','fonttest') and obj.exists() and obj.stat().st_mtime>source.stat().st_mtime and '--clean' not in sys.argv:
         return obj
     extra = ['-DMAT_JSON_DYNAMIC=1','-DGEODE_MOD_ID="ytlaw80.korean_text"','-DPROJECT_NAME=KoreanText'] if mod else []
     if name not in ('test','fonttest'): extra.append('-DNDEBUG')
+    if name == 'arc': extra.append(f'-ffile-prefix-map={package("arc")}=arc')
     print('Compiling',name,flush=True)
     subprocess.run([*flags,*extra,'-c',source,'-o',obj],check=True)
     return obj
